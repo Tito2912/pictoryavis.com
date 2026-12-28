@@ -673,6 +673,64 @@ tr:hover {
     margin-right: 8px;
 }
 
+.footer-links a {
+    display: inline-block;
+    min-height: 24px;
+}
+
+@media (max-width: 600px) {
+    table.blog-table {
+        display: block;
+        position: relative;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .blog-table tbody,
+    .blog-table tr,
+    .blog-table th {
+        display: block;
+    }
+
+    .blog-table tr:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .blog-table tr + tr {
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .blog-table tr + tr + tr {
+        margin-top: 16px;
+    }
+
+    .blog-table th {
+        border: 0;
+        font-size: 1.1rem;
+    }
+
+    .blog-table td {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+        border-width: 1px 0 0;
+        text-align: right;
+    }
+
+    .blog-table .plan-label {
+        display: block;
+        text-align: left;
+        font-weight: 600;
+    }
+}
+
 /* Footer */
 footer {
     text-align: center;
