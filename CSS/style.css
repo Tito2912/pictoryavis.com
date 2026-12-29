@@ -1700,3 +1700,47 @@ button:focus-visible,
   max-height: 100vh;
   overflow-y: auto;
 }
+
+@media (max-width: 768px) {
+  header, main, footer {
+    overflow-wrap: anywhere;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    min-height: auto;
+  }
+
+  .hero-content .subtitle {
+    max-width: 100%;
+  }
+
+  .language-switcher {
+    transform: none;
+    width: fit-content;
+    max-width: 100%;
+    justify-content: center;
+    gap: 6px;
+    opacity: 1;
+  }
+
+  .language-switcher a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 44px;
+  }
+
+  .language-switcher:empty {
+    display: none;
+  }
+
+  .language-switcher:not(:has(> *)) {
+    display: none;
+  }
+
+  .features-grid, .testimonial-grid, .related-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+}
