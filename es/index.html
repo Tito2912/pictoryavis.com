@@ -32,80 +32,70 @@
 <link as="font" crossorigin="" href="../fonts/poppins-latin-400.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../fonts/poppins-latin-600.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../fonts/poppins-latin-700.woff2" rel="preload" type="font/woff2"/>
-<link as="style" href="../CSS/style.min.css?v=20261228" rel="preload"/>
+<link as="style" href="../CSS/style.min.css?v=20261229" rel="preload"/>
 <link as="image" href="../images/xSwi4S1-1200.webp" imagesizes="(min-width: 1024px) 50vw, 100vw" imagesrcset="../images/xSwi4S1-1200.webp 1200w, ../images/xSwi4S1.webp 1827w" rel="preload" type="image/webp"/>
 <!-- CSS -->
 <link href="../CSS/fonts.css" rel="stylesheet"/>
-<link href="../CSS/style.min.css?v=20261228" rel="stylesheet"/>
+<link href="../CSS/style.min.css?v=20261229" rel="stylesheet"/>
 <link href="../images/favicon.png" rel="icon" type="image/png"/>
 <!-- Schema.org consolidated graph -->
-<meta name="twitter:url" content="https://pictoryavis.com/es/"/><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin=""/><link rel="preconnect" href="https://www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="https://www.gstatic.com" crossorigin=""/><link rel="preconnect" href="https://pictory.ai" crossorigin=""/><link rel="preconnect" href="https://schema.org" crossorigin=""/><link rel="preconnect" href="https://www.youtube.com" crossorigin=""/><script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('consent','default',{
-        'ad_storage':'denied',
-        'ad_user_data':'denied',
-        'ad_personalization':'denied',
-        'analytics_storage':'denied',
-        'functionality_storage':'granted',
-        'personalization_storage':'granted',
-        'security_storage':'granted'
+<meta name="twitter:url" content="https://pictoryavis.com/es/"/><link rel="preconnect" href="https://pictory.ai" crossorigin=""/><link rel="preconnect" href="https://schema.org" crossorigin=""/><script>
+    window.dataLayer = window.dataLayer || [];
+    window['ga-disable-G-TDPQWEH6YK'] = true;
+    let analyticsAllowed = false;
+    let analyticsStarted = false;
+
+    function gtag(command) {
+      if (command === 'event' && !analyticsAllowed) return;
+      window.dataLayer.push(arguments);
+    }
+
+    function setAnalyticsConsent(action, allowed) {
+      analyticsAllowed = allowed;
+      window['ga-disable-G-RSC5B64V1R'] = !allowed;
+      gtag('consent', action, {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: allowed ? 'granted' : 'denied'
       });
-    </script><script>
-      function initAnalyticsCore() {
-        gtag('js', new Date());
-        gtag('config', 'G-RSC5B64V1R', { 'anonymize_ip': true });
-        (function(){
-          function getCookie(n){return document.cookie.split('; ').reduce((r,v)=>{const p=v.split('=');return p[0]===n?decodeURIComponent(p[1]):r},'');}
-          if(getCookie('cookie_consent')==='yes'){
-            gtag('consent','update',{
-              'analytics_storage':'granted',
-              'ad_storage':'granted',
-              'ad_user_data':'granted',
-              'ad_personalization':'granted'
-            });
-          }
-        })();
+    }
+
+    function cookieChoice() {
+      const match = document.cookie.match(/(?:^|;\s*)cookie_consent=(yes|no)(?:;|$)/);
+      return match ? match[1] : '';
+    }
+
+    function loadAnalytics() {
+      if (!analyticsAllowed) setAnalyticsConsent('update', true);
+      if (analyticsStarted) return;
+      analyticsStarted = true;
+      gtag('js', new Date());
+      gtag('config', 'G-RSC5B64V1R', { anonymize_ip: true });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RSC5B64V1R';
+      document.head.appendChild(script);
+    }
+
+    function stopAnalytics() {
+      setAnalyticsConsent('update', false);
+      const domains = ['', '; domain=' + location.hostname];
+      if (/(^|\.)pictoryavis\.com$/.test(location.hostname)) {
+        domains.push('; domain=.pictoryavis.com');
       }
-      function loadAnalytics() {
-        if (window.__gaInitialized) return;
-        window.__gaInitialized = true;
-        if (window.__gaScriptLoaded) {
-          initAnalyticsCore();
-          return;
-        }
-        ['https://www.googletagmanager.com', 'https://www.google-analytics.com'].forEach(function (href) {
-          var link = document.createElement('link');
-          link.rel = 'preconnect';
-          link.href = href;
-          link.crossOrigin = 'anonymous';
-          document.head.appendChild(link);
-        });
-        var script = document.createElement('script');
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RSC5B64V1R';
-        script.async = true;
-        script.onload = initAnalyticsCore;
-        document.head.appendChild(script);
-        window.__gaScriptLoaded = true;
-      }
-      function hasAnalyticsConsent() {
-        try {
-          return document.cookie.split('; ').some(function (pair) {
-            var parts = pair.split('=');
-            return parts[0] === 'cookie_consent' && decodeURIComponent(parts[1] || '') === 'yes';
-          });
-        } catch (e) {
-          return false;
+      for (const pair of document.cookie.split(';')) {
+        const name = pair.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of domains) {
+          document.cookie = name + '=; Max-Age=0; path=/' + domain;
         }
       }
-      if (hasAnalyticsConsent()) {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadAnalytics, { timeout: 2000 });
-        } else {
-          setTimeout(loadAnalytics, 300);
-        }
-      }
-    </script><script type="application/ld+json">{
+    }
+
+    setAnalyticsConsent('default', false);
+    if (cookieChoice() === 'yes') loadAnalytics();
+  </script><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -157,7 +147,7 @@
       }
     }
   ]
-}</script><script defer="" src="../js/lang-redirect.min.js"></script><script defer="" src="../js/lite-youtube.min.js"></script><script defer="" src="../js/poster-alt-fix.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es adecuado para principiantes?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pictory está diseñado para usarse sin conocimientos técnicos. Solo necesitas texto para crear un vídeo profesional."}}, {"@type": "Question", "name": "¿Los vídeos son libres de derechos?", "acceptedAnswer": {"@type": "Answer", "text": "Pictory da acceso a imágenes, vídeos y música libres de derechos. La cantidad de contenidos depende del plan."}}, {"@type": "Question", "name": "¿Puedo añadir mi propia voz o una voz con IA?", "acceptedAnswer": {"@type": "Answer", "text": "¡Sí! Puedes añadir tu propia voz o usar una voz con IA directamente en Pictory."}}, {"@type": "Question", "name": "¿Puedo usarlo para TikTok o YouTube Shorts?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutamente. Pictory te permite crear vídeos optimizados para todos los formatos (1:1, 9:16, 16:9...)"}}]}</script></head>
+}</script><script defer="" src="../js/lang-redirect.min.js"></script><script defer="" src="../js/poster-alt-fix.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es adecuado para principiantes?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pictory está diseñado para usarse sin conocimientos técnicos. Solo necesitas texto para crear un vídeo profesional."}}, {"@type": "Question", "name": "¿Los vídeos son libres de derechos?", "acceptedAnswer": {"@type": "Answer", "text": "Pictory da acceso a imágenes, vídeos y música libres de derechos. La cantidad de contenidos depende del plan."}}, {"@type": "Question", "name": "¿Puedo añadir mi propia voz o una voz con IA?", "acceptedAnswer": {"@type": "Answer", "text": "¡Sí! Puedes añadir tu propia voz o usar una voz con IA directamente en Pictory."}}, {"@type": "Question", "name": "¿Puedo usarlo para TikTok o YouTube Shorts?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutamente. Pictory te permite crear vídeos optimizados para todos los formatos (1:1, 9:16, 16:9...)"}}]}</script></head>
 <body>
 <header class="header">
 <div class="logo" itemscope="" itemtype="https://schema.org/Organization">
@@ -215,19 +205,17 @@
 <div class="demo-container">
 <h2 class="section-title" id="demo-title">Ver cómo funciona</h2>
 <div class="video-wrapper">
-<div class="lite-youtube" data-params="modestbranding=1&amp;rel=0" data-poster-alt="YouTube thumbnail of the Pictory demo video" data-title="Pictory.ai video demostración" data-video-id="T14-8APRpXE">
+<div class="lite-youtube" data-params="modestbranding=1&amp;rel=0" data-title="Pictory.ai video demostración" data-video-id="T14-8APRpXE">
 <picture class="lite-youtube__poster">
-<source srcset="https://i.ytimg.com/vi_webp/T14-8APRpXE/hqdefault.webp" type="image/webp">
-<img alt="La miniatura de YouTube del video demo de Pictory" height="360" loading="lazy" src="https://i.ytimg.com/vi/T14-8APRpXE/hqdefault.jpg" width="480"/>
+<img alt="Panel de Pictory con opciones para crear vídeos" width="1200" height="642" loading="lazy" src="/images/xSwi4S1-1200.webp"/>
 </picture>
-<button class="lite-youtube__button" type="button">
-<span class="sr-only">Juega el video demo</span>
-</button>
+<button type="button" id="allow-youtube" class="lite-youtube__button" aria-label="Reproducir la demostración de Pictory en YouTube" aria-describedby="youtube-notice"></button>
 </div>
+</div>
+<p id="youtube-notice">Vídeo alojado en YouTube. Al reproducirlo, se establece una conexión con YouTube.</p>
 <noscript>
 <p><a href="https://www.youtube.com/watch?v=T14-8APRpXE" rel="noopener noreferrer" target="_blank">Vea el vídeo en YouTube</a></p>
 </noscript>
-</div>
 </div>
 </section>
 <!-- Features -->
@@ -372,6 +360,7 @@
 <a href="/es/privacy-policy">Privacidad</a>
 <a href="/es/blog">Blog</a>
 </div>
+<button type="button" id="manage-cookies" aria-controls="cookie-banner" aria-expanded="false">Gestionar mis cookies</button>
 </div>
 <div class="footer-section"><p class="affiliate-disclaimer">PictoryAvis es un sitio de afiliados independiente y no está afiliado a Pictory.ai</p>
 </div>
@@ -436,7 +425,7 @@
 <!-- Cookie consent banner -->
 <div class="cookie-banner" id="cookie-banner">
 <div class="cookie-content">
-<p>Utilizamos cookies para mejorar tu experiencia.
+<p>Con tu permiso, usamos cookies para contar las visitas.
         <a href="/es/privacy-policy#cookies">Saber más</a>.
       </p>
 <div class="cookie-buttons">
@@ -446,48 +435,61 @@
 </div>
 </div>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
   const banner = document.getElementById('cookie-banner');
+  const manage = document.getElementById('manage-cookies');
   const accept = document.getElementById('accept-cookies');
   const reject = document.getElementById('reject-cookies');
+  let reopened = false;
 
-  function setCookie(name, value, days) {
-    const expires = new Date(Date.now() + days * 864e5).toUTCString();
-    document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/';
+  function showBanner(show) {
+    banner.style.display = show ? 'block' : 'none';
+    manage.setAttribute('aria-expanded', String(show));
   }
 
-  function getCookie(name) {
-    return document.cookie.split('; ').reduce((r, v) => {
-      const parts = v.split('=');
-      return parts[0] === name ? decodeURIComponent(parts[1]) : r
-    }, '');
+  function choose(value) {
+    const expires = new Date(Date.now() + 365 * 864e5).toUTCString();
+    document.cookie = 'cookie_consent=' + value + '; expires=' + expires + '; path=/';
+    if (value === 'yes') loadAnalytics();
+    else stopAnalytics();
+    showBanner(false);
+    if (reopened) manage.focus();
   }
 
-  if (!getCookie('cookie_consent')) {
-    banner.style.display = 'block';
-  }
-
-  accept.addEventListener('click', function () {
-    setCookie('cookie_consent', 'yes', 365);
-    banner.style.display = 'none';
-    if (typeof loadAnalytics === 'function') {
-      loadAnalytics();
-    }
-    if (typeof gtag === 'function') {
-      gtag('consent', 'update', {
-        'analytics_storage': 'granted',
-        'ad_storage': 'granted',
-        'ad_user_data': 'granted',
-        'ad_personalization': 'granted'
-      });
-    }
+  manage.addEventListener('click', function () {
+    reopened = true;
+    showBanner(true);
+    accept.focus();
   });
-
-  reject.addEventListener('click', function () {
-    setCookie('cookie_consent', 'no', 365);
-    banner.style.display = 'none';
+  accept.addEventListener('click', function () { choose('yes'); });
+  reject.addEventListener('click', function () { choose('no'); });
+  showBanner(!cookieChoice());
+})();
+</script>
+<script>
+(function () {
+  const allow = document.getElementById('allow-youtube');
+  const preview = allow.closest('.lite-youtube');
+  const notice = document.getElementById('youtube-notice');
+  let player = null;
+  allow.addEventListener('click', function () {
+    if (player) return;
+    const { videoId, params, title } = preview.dataset;
+    player = document.createElement('iframe');
+    player.title = title;
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    player.allowFullscreen = true;
+    player.src = 'https://www.youtube.com/embed/' + videoId + '?' + params + '&autoplay=1';
+    preview.hidden = notice.hidden = true;
+    preview.after(player);
+    player.focus();
   });
-});
+  document.getElementById('reject-cookies').addEventListener('click', function () {
+    if (player) player.remove();
+    player = null;
+    preview.hidden = notice.hidden = false;
+  });
+})();
 </script>
 <script>
 document.addEventListener('click', (e) => {

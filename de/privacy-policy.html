@@ -30,10 +30,10 @@
 <link as="font" crossorigin="" href="../fonts/poppins-latin-400.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../fonts/poppins-latin-600.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../fonts/poppins-latin-700.woff2" rel="preload" type="font/woff2"/>
-<link as="style" href="../CSS/style.min.css?v=20261228" rel="preload"/>
+<link as="style" href="../CSS/style.min.css?v=20261229" rel="preload"/>
 <!-- CSS -->
 <link href="../CSS/fonts.css" rel="stylesheet"/>
-<link href="../CSS/style.min.css?v=20261228" rel="stylesheet"/>
+<link href="../CSS/style.min.css?v=20261229" rel="stylesheet"/>
 <link href="../images/favicon.png" rel="icon" type="image/png"/>
 <!-- Schema.org : Organization -->
 <!-- Schema.org : WebSite (+ SearchAction) -->
@@ -85,85 +85,62 @@
             text-decoration: underline;
         }
     </style>
-<meta property="og:image:alt" content="Datenschutzerklärung (DSGVO) | PictoryAvis"/><meta name="twitter:image:alt" content="Datenschutzerklärung (DSGVO) | PictoryAvis"/><meta name="twitter:url" content="https://pictoryavis.com/de/privacy-policy"/><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin=""/><link rel="preconnect" href="https://www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="https://www.gstatic.com" crossorigin=""/><link rel="preconnect" href="https://schema.org" crossorigin=""/><link rel="preconnect" href="https://www.youtube.com" crossorigin=""/><script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      // Default consent (deny) - will be updated via cookie banner
-      gtag('consent','default',{
-        'ad_storage':'denied',
-        'ad_user_data':'denied',
-        'ad_personalization':'denied',
-        'analytics_storage':'denied',
-        'functionality_storage':'granted',
-        'personalization_storage':'granted',
-        'security_storage':'granted'
-      });
-    </script><script>
-    function initAnalyticsCore() {
-      gtag('js', new Date());
-      gtag('config', 'G-RSC5B64V1R', { 'anonymize_ip': true });
-      (function () {
-        function getCookie(n) {
-          return document.cookie.split('; ').reduce((r, v) => {
-            const p = v.split('=');
-            return p[0] === n ? decodeURIComponent(p[1]) : r;
-          }, '');
-        }
-        if (getCookie('cookie_consent') === 'yes') {
-          gtag('consent', 'update', {
-            'analytics_storage': 'granted',
-            'ad_storage': 'granted',
-            'ad_user_data': 'granted',
-            'ad_personalization': 'granted'
-          });
-        }
-      })();
+<meta property="og:image:alt" content="Datenschutzerklärung (DSGVO) | PictoryAvis"/><meta name="twitter:image:alt" content="Datenschutzerklärung (DSGVO) | PictoryAvis"/><meta name="twitter:url" content="https://pictoryavis.com/de/privacy-policy"/><link rel="preconnect" href="https://schema.org" crossorigin=""/><script>
+    window.dataLayer = window.dataLayer || [];
+    window['ga-disable-G-TDPQWEH6YK'] = true;
+    let analyticsAllowed = false;
+    let analyticsStarted = false;
+
+    function gtag(command) {
+      if (command === 'event' && !analyticsAllowed) return;
+      window.dataLayer.push(arguments);
     }
+
+    function setAnalyticsConsent(action, allowed) {
+      analyticsAllowed = allowed;
+      window['ga-disable-G-RSC5B64V1R'] = !allowed;
+      gtag('consent', action, {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: allowed ? 'granted' : 'denied'
+      });
+    }
+
+    function cookieChoice() {
+      const match = document.cookie.match(/(?:^|;\s*)cookie_consent=(yes|no)(?:;|$)/);
+      return match ? match[1] : '';
+    }
+
     function loadAnalytics() {
-      if (window.__gaInitialized) return;
-      window.__gaInitialized = true;
-      if (window.__gaScriptLoaded) {
-        initAnalyticsCore();
-        return;
-      }
-      ['https://www.googletagmanager.com', 'https://www.google-analytics.com'].forEach(function (href) {
-        var link = document.createElement('link');
-        link.rel = 'preconnect';
-        link.href = href;
-        link.crossOrigin = 'anonymous';
-        document.head.appendChild(link);
-      });
-      var script = document.createElement('script');
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RSC5B64V1R';
+      if (!analyticsAllowed) setAnalyticsConsent('update', true);
+      if (analyticsStarted) return;
+      analyticsStarted = true;
+      gtag('js', new Date());
+      gtag('config', 'G-RSC5B64V1R', { anonymize_ip: true });
+      const script = document.createElement('script');
       script.async = true;
-      script.onload = initAnalyticsCore;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RSC5B64V1R';
       document.head.appendChild(script);
-      window.__gaScriptLoaded = true;
     }
-    function hasAnalyticsConsent() {
-      try {
-        return document.cookie.split('; ').some(function (pair) {
-          var parts = pair.split('=');
-          return parts[0] === 'cookie_consent' && decodeURIComponent(parts[1] || '') === 'yes';
-        });
-      } catch (e) {
-        return false;
+
+    function stopAnalytics() {
+      setAnalyticsConsent('update', false);
+      const domains = ['', '; domain=' + location.hostname];
+      if (/(^|\.)pictoryavis\.com$/.test(location.hostname)) {
+        domains.push('; domain=.pictoryavis.com');
       }
-    }
-    if (hasAnalyticsConsent()) {
-      const scheduleAnalytics = () => {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadAnalytics, { timeout: 5000 });
-        } else {
-          setTimeout(loadAnalytics, 1500);
+      for (const pair of document.cookie.split(';')) {
+        const name = pair.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of domains) {
+          document.cookie = name + '=; Max-Age=0; path=/' + domain;
         }
-      };
-      if (document.readyState === 'complete') {
-        scheduleAnalytics();
-      } else {
-        window.addEventListener('load', scheduleAnalytics, { once: true });
       }
     }
+
+    setAnalyticsConsent('default', false);
+    if (cookieChoice() === 'yes') loadAnalytics();
   </script><script type="application/ld+json">
     {
       "@context":"https://schema.org",
@@ -253,16 +230,8 @@
 </section>
 <section class="privacy-section" id="cookies">
 <h2>Cookies</h2>
-<p>
-                Die Website verwendet verschiedene Arten von Cookies:
-            </p>
-<ul class="privacy-list">
-<li><strong>Essential cookies:</strong> Notwendig für die Website-Bedienung</li>
-<li><strong>Performance Cookies:</strong> Zur Analyse der Nutzung der Website (Google Analytics)</li>
-<li><strong>Funktions-Cookies:</strong> Erinnern Sie sich an Ihre Präferenzen</li>
-<li><strong>Marketing-Cookies:</strong> Werbeanzeigen personalisieren</li>
-</ul>
-<p>Sie können Cookies über das dedizierte Banner akzeptieren oder ablehnen. Cookies werden für einen Zeitraum von maximal 13 Monaten gehalten.</p>
+<p>Mit Ihrer Zustimmung verwenden wir Cookies, um Besuche zu zählen.</p>
+<p>Das Cookie cookie_consent speichert Ihre Entscheidung für 365 Tage. Über „Meine Cookies verwalten“ am Seitenende können Sie Ihre Entscheidung jederzeit ändern. Wenn Sie „Ablehnen“ wählen, endet die Messung und die Cookies von Google Analytics werden gelöscht.</p>
 </section>
 <section class="privacy-section">
 <h2>Datenaustausch</h2>
@@ -373,6 +342,7 @@
 <a href="/de/privacy-policy">Datenschutz</a>
 <a href="/de/blog">Blog</a>
 </div>
+<button type="button" id="manage-cookies" aria-controls="cookie-banner" aria-expanded="false">Meine Cookies verwalten</button>
 </div>
 <div class="footer-section"><p class="affiliate-disclaimer">PictoryAvis ist eine unabhängige Affiliate-Website und ist nicht mit Pictory.ai verbunden</p>
 </div>
@@ -391,7 +361,7 @@ document.addEventListener('click', (e) => {
 <!-- Cookie consent banner -->
 <div class="cookie-banner" id="cookie-banner">
 <div class="cookie-content">
-<p>Wir verwenden Cookies, um Ihre Erfahrung zu verbessern.
+<p>Mit Ihrer Zustimmung verwenden wir Cookies, um Besuche zu zählen.
         <a href="/de/privacy-policy#cookies">Mehr erfahren</a>.
       </p>
 <div class="cookie-buttons">
@@ -401,48 +371,36 @@ document.addEventListener('click', (e) => {
 </div>
 </div>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
   const banner = document.getElementById('cookie-banner');
+  const manage = document.getElementById('manage-cookies');
   const accept = document.getElementById('accept-cookies');
   const reject = document.getElementById('reject-cookies');
+  let reopened = false;
 
-  function setCookie(name, value, days) {
-    const expires = new Date(Date.now() + days * 864e5).toUTCString();
-    document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/';
+  function showBanner(show) {
+    banner.style.display = show ? 'block' : 'none';
+    manage.setAttribute('aria-expanded', String(show));
   }
 
-  function getCookie(name) {
-    return document.cookie.split('; ').reduce((r, v) => {
-      const parts = v.split('=');
-      return parts[0] === name ? decodeURIComponent(parts[1]) : r
-    }, '');
+  function choose(value) {
+    const expires = new Date(Date.now() + 365 * 864e5).toUTCString();
+    document.cookie = 'cookie_consent=' + value + '; expires=' + expires + '; path=/';
+    if (value === 'yes') loadAnalytics();
+    else stopAnalytics();
+    showBanner(false);
+    if (reopened) manage.focus();
   }
 
-  if (!getCookie('cookie_consent')) {
-    banner.style.display = 'block';
-  }
-
-  accept.addEventListener('click', function () {
-    setCookie('cookie_consent', 'yes', 365);
-    banner.style.display = 'none';
-    if (typeof loadAnalytics === 'function') {
-      loadAnalytics();
-    }
-    if (typeof gtag === 'function') {
-      gtag('consent', 'update', {
-        'analytics_storage': 'granted',
-        'ad_storage': 'granted',
-        'ad_user_data': 'granted',
-        'ad_personalization': 'granted'
-      });
-    }
+  manage.addEventListener('click', function () {
+    reopened = true;
+    showBanner(true);
+    accept.focus();
   });
-
-  reject.addEventListener('click', function () {
-    setCookie('cookie_consent', 'no', 365);
-    banner.style.display = 'none';
-  });
-});
+  accept.addEventListener('click', function () { choose('yes'); });
+  reject.addEventListener('click', function () { choose('no'); });
+  showBanner(!cookieChoice());
+})();
 </script>
 </body>
 </html>

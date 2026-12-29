@@ -1657,3 +1657,47 @@ button:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+#manage-cookies {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+#allow-youtube {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--primary-dark);
+}
+#youtube-notice {
+  margin: 0;
+  padding: 10px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #2d2d3a;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#manage-cookies:focus-visible, #allow-youtube:focus-visible, .cookie-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.cookie-content p, .cookie-content a {
+  color: white;
+}
+.cookie-content a {
+  text-decoration: underline;
+}
+.cookie-buttons {
+  flex-wrap: wrap;
+}
+.cookie-banner {
+  max-height: 100vh;
+  overflow-y: auto;
+}
