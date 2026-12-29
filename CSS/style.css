@@ -985,10 +985,16 @@ footer a:hover {
   gap: 10px;
 }
 .cookie-buttons {
-  display: flex;
+  display: grid;
+  width: 18rem;
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
 }
 .cookie-btn {
+  min-height: 44px;
+  overflow-wrap: anywhere;
   background: #7a3ff6;
   color: white;
   padding: 8px 16px;
@@ -997,10 +1003,6 @@ footer a:hover {
   cursor: pointer;
   font-weight: 600;
   transition: all 0.3s ease;
-}
-.cookie-btn.reject {
-  background: transparent;
-  border: 1px solid white;
 }
 /* Language Switcher */
 .language-switcher {
@@ -1693,9 +1695,6 @@ button:focus-visible,
 }
 .cookie-content a {
   text-decoration: underline;
-}
-.cookie-buttons {
-  flex-wrap: wrap;
 }
 .cookie-banner {
   max-height: 100vh;
